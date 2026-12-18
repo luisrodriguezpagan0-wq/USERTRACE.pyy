@@ -1,0 +1,57 @@
+from config import APP_NAME, VERSION
+from modules.search import search_username
+from modules.reports import save_report, list_reports, read_report
+
+GREEN = "\033[92m"
+WHITE = "\033[97m"
+RED = "\033[91m"
+RESET = "\033[0m"
+
+def banner():
+    print(f"""
+{GREEN}
+╔════════════════════════════════════╗
+║           USERTRACE v2.0           ║
+║          OSINT TOOLKIT             ║
+╚════════════════════════════════════╝
+{RESET}""")
+
+def buscar():
+    username = input(f"{GREEN}[+] Nombre de usuario: {RESET}").strip()
+    if not username or len(username) > 39:
+        print(f"{RED}[!] Nombre inválido.{RESET}")
+        return
+
+    results = search_username(username)
+    save_report(username, results)
+
+def menu():
+    while True:
+        banner()
+        print(f"""{WHITE}
+[1] Buscar usuario
+[2] Ver motores de búsqueda
+[3] Verificar perfiles
+[4] Ver informes
+[5] Salir
+{RESET}""")
+
+        option = input(f"{GREEN}USERTRACE >> {RESET}").strip()
+
+        if option == "1":
+            buscar()
+        elif option == "2":
+            print("Motores configurados en config.py")
+        elif option == "3":
+            buscar()
+        elif option == "4":
+            list_reports()
+            read_report()
+        elif option == "5":
+            print("USERTRACE cerrado.")
+            break
+        else:
+            print("Opción inválida.")
+
+if __name__ == "__main__":
+    menu()
